@@ -1,0 +1,242 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кинотеатр «Люмьер» — Главная</title>
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent: #e11d48;
+            --accent-hover: #be123c;
+            --border: #e2e8f0;
+            --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            margin-left: 24px;
+            transition: color 0.2s;
+        }
+        nav a:hover, nav a.active { color: var(--accent); }
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .btn:hover { background: var(--accent-hover); }
+        .hero {
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 80px 40px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+        .hero p {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 640px;
+            margin: 0 auto 32px;
+        }
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        h2 {
+            font-size: 28px;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+        .feature-card {
+            background: var(--bg-card);
+            padding: 28px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+        .feature-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+        .feature-card p { color: var(--text-muted); font-size: 15px; }
+        .movies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+        }
+        .movie-card {
+            background: var(--bg-card);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+        }
+        .poster {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+            text-align: center;
+            padding: 20px;
+        }
+        .p1 { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .p2 { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .p3 { background: linear-gradient(135deg, #10b981, #047857); }
+        .movie-info {
+            padding: 24px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .movie-meta {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .movie-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .movie-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        footer {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            padding: 32px 20px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="cinema_index.htm" class="logo">ЛЮМЬЕР</a>
+    <nav>
+        <a href="cinema_index.htm" class="active">О кинотеатре</a>
+        <a href="cinema_tickets.htm">Купить билеты</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Кино нового поколения в светлом формате</h1>
+    <p>Лазерные проекторы 4K, объёмный звук Dolby Atmos и эргономичные кресла-реклайнеры для максимального погружения в сюжет.</p>
+    <a href="cinema_tickets.htm" class="btn">Выбрать сеанс и купить билет</a>
+</section>
+
+<div class="container">
+    <h2>Почему выбирают «Люмьер»</h2>
+    <div class="features">
+        <div class="feature-card">
+            <h3>Изображение 4K Laser</h3>
+            <p>Высокая яркость, контрастность и естественная цветопередача без мерцания на панорамных экранах.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Звук Dolby Atmos</h3>
+            <p>64 независимых звуковых канала создают объёмную акустическую сцену вокруг каждого зрителя.</p>
+        </div>
+        <div class="feature-card">
+            <h3>Комфорт класса люкс</h3>
+            <p>Широкие проходы между рядами, мягкие кресла с подставками для напитков и климат-контроль.</p>
+        </div>
+    </div>
+
+    <h2>Сегодня в прокате</h2>
+    <div class="movies">
+        <div class="movie-card">
+            <div class="poster p1">ГОРИЗОНТ СОБЫТИЙ</div>
+            <div class="movie-info">
+                <div class="movie-meta">Фантастика • 12+ • 2 ч 18 мин</div>
+                <div class="movie-title">Горизонт событий</div>
+                <div class="movie-desc">Экспедиция к краю Солнечной системы сталкивается с аномалией, меняющей законы времени.</div>
+                <a href="cinema_tickets.htm" class="btn" style="text-align:center;">Купить билет</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <div class="poster p2">ТАЙНА СТАРОГО МАЯКА</div>
+            <div class="movie-info">
+                <div class="movie-meta">Детектив • 16+ • 1 ч 55 мин</div>
+                <div class="movie-title">Тайна старого маяка</div>
+                <div class="movie-desc">Журналистка приезжает на северный остров, чтобы раскрыть исчезновение смотрителя тридцатилетней давности.</div>
+                <a href="cinema_tickets.htm" class="btn" style="text-align:center;">Купить билет</a>
+            </div>
+        </div>
+
+        <div class="movie-card">
+            <div class="poster p3">ПОЛЁТ ЗА ОБЛАКА</div>
+            <div class="movie-info">
+                <div class="movie-meta">Приключения • 6+ • 1 ч 42 мин</div>
+                <div class="movie-title">Полет за облака</div>
+                <div class="movie-desc">Увлекательная семейная история о юном изобретателе, построившем дирижабль для кругосветного путешествия.</div>
+                <a href="cinema_tickets.htm" class="btn" style="text-align:center;">Купить билет</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>Кинотеатр «Люмьер» • Ежедневно с 09:00 до 02:00 • ул. Центральная, д. 15</p>
+</footer>
+
+</body>
+</html>

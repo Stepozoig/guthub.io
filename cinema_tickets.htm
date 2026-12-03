@@ -1,0 +1,365 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кинотеатр «Люмьер» — Покупка билетов</title>
+    <style>
+        :root {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --accent: #e11d48;
+            --accent-hover: #be123c;
+            --border: #e2e8f0;
+            --seat-free: #e2e8f0;
+            --seat-selected: #e11d48;
+            --seat-busy: #94a3b8;
+            --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--accent);
+            text-decoration: none;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            margin-left: 24px;
+        }
+        nav a:hover, nav a.active { color: var(--accent); }
+        .container {
+            max-width: 960px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 32px;
+        }
+        @media (max-width: 768px) {
+            .container { grid-template-columns: 1fr; }
+        }
+        .card {
+            background: var(--bg-card);
+            padding: 28px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+        }
+        h2 { font-size: 22px; margin-bottom: 20px; }
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
+        select, input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 15px;
+            margin-bottom: 18px;
+            background: #ffffff;
+            color: var(--text-main);
+        }
+        select:focus, input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .screen {
+            background: linear-gradient(to bottom, #cbd5e1, #f1f5f9);
+            height: 28px;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            line-height: 28px;
+            margin: 10px 0 28px;
+        }
+        .hall {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .row-label {
+            width: 24px;
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .seat {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            background: var(--seat-free);
+            border: 1px solid #cbd5e1;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+        }
+        .seat:hover:not(.busy) {
+            border-color: var(--accent);
+            transform: scale(1.08);
+        }
+        .seat.selected {
+            background: var(--seat-selected);
+            color: #ffffff;
+            border-color: var(--seat-selected);
+        }
+        .seat.busy {
+            background: var(--seat-busy);
+            color: #ffffff;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .legend-box { width: 16px; height: 16px; border-radius: 4px; }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 15px;
+        }
+        .total {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--text-main);
+            border-bottom: none;
+            margin-top: 10px;
+        }
+        .btn {
+            width: 100%;
+            background: var(--accent);
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 16px;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: var(--accent-hover); }
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.5);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-content {
+            background: #ffffff;
+            padding: 32px;
+            border-radius: 14px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .modal-content h3 { color: #10b981; font-size: 24px; margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="cinema_index.htm" class="logo">ЛЮМЬЕР</a>
+    <nav>
+        <a href="cinema_index.htm">О кинотеатре</a>
+        <a href="cinema_tickets.htm" class="active">Купить билеты</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h2>1. Выбор сеанса и мест</h2>
+        <label for="movieSelect">Фильм</label>
+        <select id="movieSelect">
+            <option value="Горизонт событий" data-price="450">Горизонт событий (450 ₽)</option>
+            <option value="Тайна старого маяка" data-price="400">Тайна старого маяка (400 ₽)</option>
+            <option value="Полет за облака" data-price="350">Полет за облака (350 ₽)</option>
+        </select>
+
+        <label for="timeSelect">Время сеанса</label>
+        <select id="timeSelect">
+            <option value="14:30">Сегодня, 14:30 (Зал 1)</option>
+            <option value="18:00">Сегодня, 18:00 (Зал 1 — Dolby Atmos)</option>
+            <option value="21:15">Сегодня, 21:15 (VIP Зал)</option>
+        </select>
+
+        <div class="screen">ЭКРАН</div>
+        <div class="hall" id="hall"></div>
+
+        <div class="legend">
+            <div class="legend-item"><div class="legend-box" style="background:var(--seat-free); border:1px solid #cbd5e1;"></div> Свободно</div>
+            <div class="legend-item"><div class="legend-box" style="background:var(--seat-selected);"></div> Выбрано</div>
+            <div class="legend-item"><div class="legend-box" style="background:var(--seat-busy); opacity:0.5;"></div> Занято</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>2. Оформление заказа</h2>
+        <div class="summary-row">
+            <span>Фильм:</span>
+            <strong id="sumMovie">Горизонт событий</strong>
+        </div>
+        <div class="summary-row">
+            <span>Сеанс:</span>
+            <strong id="sumTime">14:30</strong>
+        </div>
+        <div class="summary-row">
+            <span>Выбранные места:</span>
+            <strong id="sumSeats">Не выбраны</strong>
+        </div>
+        <div class="summary-row total">
+            <span>Итого:</span>
+            <span id="sumTotal">0 ₽</span>
+        </div>
+
+        <form id="orderForm" style="margin-top: 24px;">
+            <label for="userName">Ваше имя</label>
+            <input type="text" id="userName" placeholder="Иван Иванов" required>
+
+            <label for="userEmail">Email для получения билетов</label>
+            <input type="email" id="userEmail" placeholder="name@example.com" required>
+
+            <button type="submit" class="btn">Оплатить билеты</button>
+        </form>
+    </div>
+</div>
+
+<div class="modal" id="successModal">
+    <div class="modal-content">
+        <h3>Билеты оформлены!</h3>
+        <p id="modalText" style="color:var(--text-muted); margin-bottom:24px;"></p>
+        <button class="btn" onclick="closeModal()">Отлично</button>
+    </div>
+</div>
+
+<script>
+    const hall = document.getElementById('hall');
+    const movieSelect = document.getElementById('movieSelect');
+    const timeSelect = document.getElementById('timeSelect');
+    const sumMovie = document.getElementById('sumMovie');
+    const sumTime = document.getElementById('sumTime');
+    const sumSeats = document.getElementById('sumSeats');
+    const sumTotal = document.getElementById('sumTotal');
+
+    const rows = 5;
+    const cols = 8;
+    const busySeats = ['2-4', '2-5', '3-3', '3-4', '4-6'];
+    let selectedSeats = [];
+
+    for (let r = 1; r <= rows; r++) {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'row';
+
+        const label = document.createElement('div');
+        label.className = 'row-label';
+        label.textContent = r;
+        rowDiv.appendChild(label);
+
+        for (let c = 1; c <= cols; c++) {
+            const seatId = `${r}-${c}`;
+            const seat = document.createElement('div');
+            seat.className = 'seat';
+            seat.textContent = c;
+
+            if (busySeats.includes(seatId)) {
+                seat.classList.add('busy');
+            } else {
+                seat.addEventListener('click', () => toggleSeat(seat, r, c));
+            }
+            rowDiv.appendChild(seat);
+        }
+        hall.appendChild(rowDiv);
+    }
+
+    function toggleSeat(el, r, c) {
+        const label = `Ряд ${r}, Место ${c}`;
+        const idx = selectedSeats.indexOf(label);
+        if (idx > -1) {
+            selectedSeats.splice(idx, 1);
+            el.classList.remove('selected');
+        } else {
+            selectedSeats.push(label);
+            el.classList.add('selected');
+        }
+        updateSummary();
+    }
+
+    function updateSummary() {
+        const selectedOption = movieSelect.options[movieSelect.selectedIndex];
+        const price = Number(selectedOption.dataset.price);
+        sumMovie.textContent = movieSelect.value;
+        sumTime.textContent = timeSelect.value;
+        sumSeats.textContent = selectedSeats.length ? selectedSeats.join('; ') : 'Не выбраны';
+        sumTotal.textContent = `${selectedSeats.length * price} ₽`;
+    }
+
+    movieSelect.addEventListener('change', updateSummary);
+    timeSelect.addEventListener('change', updateSummary);
+
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (selectedSeats.length === 0) {
+            alert('Пожалуйста, выберите хотя бы одно место на схеме зала.');
+            return;
+        }
+        const name = document.getElementById('userName').value;
+        const email = document.getElementById('userEmail').value;
+        document.getElementById('modalText').textContent =
+            `${name}, ваши билеты на фильм «${movieSelect.value}» (${selectedSeats.join(', ')}) отправлены на ${email}.`;
+        document.getElementById('successModal').style.display = 'flex';
+    });
+
+    function closeModal() {
+        document.getElementById('successModal').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
